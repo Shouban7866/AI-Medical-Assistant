@@ -71,3 +71,27 @@ Tavily Search API
 Frontend
 
 Streamlit
+
+## 🌐 FastAPI Backend
+
+Run the backend:
+
+```bash
+uvicorn Backend:app --reload
+```
+
+Server:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## 💻 Streamlit Frontend
+
+Run:
+
+```bash
+streamlit run frontend.py
+```
