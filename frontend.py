@@ -68,8 +68,7 @@ if user_query:
 
 if not st.session_state.is_approved and st.session_state.last_review:
     st.markdown("---")
-    st.warning(
-        "⚠️ **System Note:** Initial draft was rejected/corrected by reviewer node."
-    )
+    st.warning("System Note: Initial draft was rejected/corrected by reviewer node.")
+
     with st.expander("See Reviewer Feedback Transcript", expanded=True):
         st.code(st.session_state.last_review, language="text")
