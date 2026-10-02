@@ -6,7 +6,7 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.messages import BaseMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_groq import ChatGroq
-from langchain_mistralai import ChatMistralAI, MistralAIEmbeddings
+from langchain_mistralai import MistralAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from langchain_tavily import TavilySearch
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -25,11 +25,11 @@ INDEX_NAME = "document-chatbot"
 
 
 embeddings = MistralAIEmbeddings(model="mistral-embed", api_key=MISTRAL_API_KEY)
-llm = ChatMistralAI(
-    model="mistral-large-latest", api_key=MISTRAL_API_KEY, temperature=0.1
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile", temperature=0, api_key=GROQ_API_KEY
 )
 review_llm = ChatGroq(
-    model="llama-3.3-70b-versatile", temperature=0, api_key=GROQ_API_KEY
+    model="openai/gpt-oss-120b", temperature=0, api_key=GROQ_API_KEY
 )
 search_tool = TavilySearch(max_results=3)
 pc = Pinecone(api_key=PINECONE_API_KEY)
